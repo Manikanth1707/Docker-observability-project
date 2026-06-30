@@ -1,20 +1,33 @@
-FROM node:20-alpine
+# Stage 1: install production dependencies
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --production
+RUN npm install --omit=dev && npm cache clean --force
 
-COPY . .
+# Stage 2: minimal production runtime (no bundled npm = fewer CVEs)
+FROM node:20-alpine
 
-RUN addgroup -g 1001 -S nodejs && \
+WORKDIR /app
+
+RUN apk update && apk upgrade --no-cache && \
+    rm -rf /usr/local/lib/node_modules/npm \
+           /usr/local/bin/npm \
+           /usr/local/bin/npx && \
+    addgroup -g 1001 -S nodejs && \
     adduser -S nodejs -u 1001
+
+COPY --from=builder /app/node_modules ./node_modules
+COPY package*.json server.js ./
+COPY public ./public
+
 RUN chown -R nodejs:nodejs /app
 USER nodejs
 
 EXPOSE 3000
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://localhost:3000/health || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "require('http').get('http://127.0.0.1:3000/health',(r)=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))"
 
-CMD ["npm", "start"]
+CMD ["node", "server.js"]
