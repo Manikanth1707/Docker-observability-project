@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+.git
+.github
+*.md
+.env
+Docker_Observability_Project_Complete_Guide.pdf
+mcps

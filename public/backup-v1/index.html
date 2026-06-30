@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porsche 911 — Immersive Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <nav class="nav" id="mainNav">
+    <div class="nav-brand">
+      <span class="nav-logo">PORSCHE</span>
+      <span class="nav-model">911 Carrera S</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="world">
+        <span class="tab-num">01</span>
+        <span class="tab-label">The World</span>
+      </button>
+      <button class="nav-tab" data-tab="anatomy">
+        <span class="tab-num">02</span>
+        <span class="tab-label">Anatomy</span>
+      </button>
+      <button class="nav-tab" data-tab="garage">
+        <span class="tab-num">03</span>
+        <span class="tab-label">Your Garage</span>
+      </button>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span id="systemStatus">System Online</span>
+    </div>
+  </nav>
+
+  <!-- TAB 1: THE WORLD -->
+  <section class="tab-panel active" id="panel-world">
+    <div class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal">Stuttgart · Since 1963</p>
+        <h1 class="hero-title reveal">
+          <span class="title-line">PORSCHE</span>
+          <span class="title-line accent">911</span>
+        </h1>
+        <p class="hero-sub reveal">Enter an engineered reality where every curve tells a story of speed, precision, and obsession.</p>
+        <button class="hero-cta reveal" data-goto="anatomy">Explore the Machine →</button>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scroll to descend</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+
+    <div class="world-section" id="worldStory">
+      <div class="section-inner">
+        <div class="story-grid">
+          <div class="story-visual reveal-left">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80" alt="Porsche on mountain road" loading="lazy" />
+            <div class="story-visual-frame"></div>
+          </div>
+          <div class="story-text reveal-right">
+            <span class="section-tag">Heritage</span>
+            <h2>Born on the road.<br />Perfected on the track.</h2>
+            <p>For over six decades, the 911 has been the benchmark — a rear-engine icon that defies physics and defines driving purity.</p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-value" data-count="61">0</span>
+                <span class="stat-label">Years of legacy</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" data-count="450">0</span>
+                <span class="stat-label">Horsepower</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" data-count="308">0</span>
+                <span class="stat-label">Top speed km/h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="world-section dark" id="worldImmersion">
+      <div class="parallax-layer" data-speed="0.3">
+        <img src="https://images.unsplash.com/photo-1614162692292-7a56aaa2c2e1?w=1200&q=80" alt="Porsche detail" />
+      </div>
+      <div class="immersion-content reveal">
+        <span class="section-tag">Immersion</span>
+        <h2>Feel the flat-six heartbeat</h2>
+        <p>Close your eyes. Hear the wastegate whistle. Feel the steering weight build as speed climbs. This is not a car — it's a portal.</p>
+      </div>
+    </div>
+
+    <div class="world-section" id="worldGallery">
+      <div class="section-inner">
+        <span class="section-tag reveal">Gallery</span>
+        <h2 class="reveal">Every angle. Pure emotion.</h2>
+        <div class="gallery-track" id="galleryTrack">
+          <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&q=80" alt="Front view" /><span>Front fascia</span></div>
+          <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=600&q=80" alt="Side profile" /><span>Silhouette</span></div>
+          <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=600&q=80" alt="Rear view" /><span>Rear quarter</span></div>
+          <div class="gallery-card reveal"><img src="https://images.unsplash.com/photo-1616423640778-28d1b53229bd?w=600&q=80" alt="Interior" /><span>Cockpit</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ANATOMY -->
+  <section class="tab-panel" id="panel-anatomy">
+    <div class="anatomy-header reveal">
+      <span class="section-tag">Interactive</span>
+      <h2>Anatomy of perfection</h2>
+      <p>Click hotspots on the machine or select a component below to dissect engineering artistry.</p>
+    </div>
+
+    <div class="anatomy-stage">
+      <div class="car-viewport reveal" id="carViewport">
+        <img class="car-image" src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1100&q=80" alt="Porsche 911 side profile" />
+        <svg class="car-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="hotspotGlow">
+              <stop offset="0%" stop-color="#d4af37" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
+        <div class="hotspots" id="hotspots"></div>
+        <div class="scan-line"></div>
+      </div>
+
+      <div class="part-detail reveal-right" id="partDetail">
+        <div class="part-detail-inner" id="partDetailContent">
+          <div class="part-placeholder">
+            <div class="part-icon-large">⚙</div>
+            <h3>Select a component</h3>
+            <p>Hover over the glowing points on the 911 or pick from the list below.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="parts-grid" id="partsGrid"></div>
+
+    <div class="specs-section">
+      <span class="section-tag reveal">Performance Data</span>
+      <h2 class="reveal">Numbers that speak</h2>
+      <div class="specs-grid" id="specsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: YOUR GARAGE -->
+  <section class="tab-panel" id="panel-garage">
+    <div class="garage-hero reveal">
+      <div class="garage-bg"></div>
+      <div class="garage-content">
+        <span class="section-tag">Configurator</span>
+        <h2>Build your dream 911</h2>
+        <p>Configure your personal Porsche and save it to the garage — powered by our full-stack backend.</p>
+      </div>
+    </div>
+
+    <div class="garage-layout">
+      <form class="build-form reveal-left" id="buildForm">
+        <div class="form-group">
+          <label>Your name</label>
+          <input type="text" name="name" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label>Exterior color</label>
+          <div class="color-picker" id="colorPicker">
+            <button type="button" class="color-swatch active" data-color="GT Silver Metallic" style="--swatch:#b8b8b8"></button>
+            <button type="button" class="color-swatch" data-color="Guards Red" style="--swatch:#cc0000"></button>
+            <button type="button" class="color-swatch" data-color="Racing Yellow" style="--swatch:#ffd700"></button>
+            <button type="button" class="color-swatch" data-color="Jet Black Metallic" style="--swatch:#1a1a1a"></button>
+            <button type="button" class="color-swatch" data-color="Gentian Blue" style="--swatch:#1e3a5f"></button>
+          </div>
+          <input type="hidden" name="color" id="colorInput" value="GT Silver Metallic" />
+        </div>
+        <div class="form-group">
+          <label>Package</label>
+          <select name="package">
+            <option value="Carrera S">Carrera S</option>
+            <option value="Carrera 4S">Carrera 4S</option>
+            <option value="Turbo S">Turbo S</option>
+            <option value="GT3">GT3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special notes</label>
+          <textarea name="notes" placeholder="Ceramic brakes, sport exhaust, carbon package..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">
+          <span>Save to Garage</span>
+          <span class="btn-shine"></span>
+        </button>
+      </form>
+
+      <div class="builds-list reveal-right">
+        <h3>🏁 Saved Builds <span id="buildCount">0</span></h3>
+        <div class="builds-container" id="buildsContainer">
+          <p class="empty-builds">No builds yet — configure yours above.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="garage-footer reveal">
+      <div class="cta-card">
+        <div class="cta-icon">🏎️</div>
+        <h2 class="cta-title">Ready to take the wheel?</h2>
+        <p class="cta-subtitle">Configure your dream 911 and join the legacy of precision engineering.</p>
+        <div class="cta-pillars">
+          <div class="cta-pillar">
+            <span class="pillar-icon">🚀</span>
+            <span class="pillar-label">Innovation</span>
+          </div>
+          <div class="cta-pillar">
+            <span class="pillar-icon">⚡</span>
+            <span class="pillar-label">Speed</span>
+          </div>
+          <div class="cta-pillar">
+            <span class="pillar-icon">🎯</span>
+            <span class="pillar-label">Precision</span>
+          </div>
+        </div>
+      </div>
+      <div class="tech-badge">
+        <span>Node.js</span>
+        <span>Express</span>
+        <span>MongoDB</span>
+        <span>Docker</span>
+      </div>
+      <p class="footer-note">Full-stack application · Ready for observability &amp; CI/CD</p>
+    </div>
+  </section>
+
+  <div class="tab-transition" id="tabTransition"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
