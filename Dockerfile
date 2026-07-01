@@ -13,8 +13,11 @@ WORKDIR /app
 
 RUN apk update && apk upgrade --no-cache && \
     rm -rf /usr/local/lib/node_modules/npm \
+           /usr/local/lib/node_modules/corepack \
            /usr/local/bin/npm \
-           /usr/local/bin/npx && \
+           /usr/local/bin/npx \
+           /usr/local/bin/corepack \
+           /opt/yarn-v1.22.22 && \
     addgroup -g 1001 -S nodejs && \
     adduser -S nodejs -u 1001
 
